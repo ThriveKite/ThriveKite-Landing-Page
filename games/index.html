@@ -4,13 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Games · ThriveKite</title>
-  <link rel="canonical" href="https://thrivekite.com/games">
+  <meta name="description" content="Small browser games about climate, nature and how places change. Start with Kindred Earth.">
+  <link rel="canonical" href="https://www.thrivekite.com/games/">
   <meta name="theme-color" content="#0D1117">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ThriveKite">
+  <meta property="og:title" content="Games · ThriveKite">
+  <meta property="og:description" content="Small browser games about climate, nature and how places change. Start with Kindred Earth.">
+  <meta property="og:url" content="https://www.thrivekite.com/games/">
+  <meta property="og:image" content="https://www.thrivekite.com/games/img/og-games.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Kindred Earth game board: a coast of small towns, farms and forests.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=chubbo@700&display=swap" rel="stylesheet">
   <style>
 /* ===================================================================
    ThriveKite — Styles
@@ -277,6 +290,7 @@ img {
   font-size: 1.05rem;
 }
 
+
 /* ===================================================================
    Navigation
    =================================================================== */
@@ -408,108 +422,11 @@ img {
   }
 }
 
-/* ===================================================================
-   Hero
-   =================================================================== */
-.hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding-top: var(--nav-height);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  width: 700px;
-  height: 700px;
-  right: -5%;
-  top: 50%;
-  transform: translateY(-45%);
-  background: url('kite-bg.svg') no-repeat center / contain;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.hero__inner {
-  position: relative;
-  z-index: 1;
-  max-width: 800px;
-}
-
-.hero__eyebrow {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--coral-burst);
-  margin-bottom: var(--space-md);
-  opacity: 0;
-  animation: fadeInUp 0.6s ease forwards 0.1s;
-}
-
-.hero__title {
-  font-size: clamp(2.25rem, 6vw, 3.75rem);
-  font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: var(--space-md);
-  opacity: 0;
-  animation: fadeInUp 0.6s ease forwards 0.25s;
-}
-
-.hero__title-accent {
-  background: var(--gradient-warm);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
 
 /* Gradient text utilities */
 .grad-warm { background: var(--gradient-warm); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .grad-cool { background: var(--gradient-cool); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 .grad-mid  { background: var(--gradient-mid);  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-
-.hero__subtitle {
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
-  color: var(--text-secondary);
-  max-width: 640px;
-  margin-bottom: var(--space-lg);
-  opacity: 0;
-  animation: fadeInUp 0.6s ease forwards 0.4s;
-}
-
-.hero__ctas {
-  display: flex;
-  gap: var(--space-sm);
-  flex-wrap: wrap;
-  margin-bottom: var(--space-xl);
-  opacity: 0;
-  animation: fadeInUp 0.6s ease forwards 0.55s;
-}
-
-.hero__tagline {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  font-style: italic;
-  opacity: 0;
-  animation: fadeInUp 0.6s ease forwards 0.7s;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
 /* Decorative orbs */
 .hero__orb {
@@ -537,689 +454,243 @@ img {
   left: -5%;
 }
 
-@media (max-width: 767px) {
-  .hero::after {
-    width: 350px;
-    height: 350px;
-    right: -20%;
-  }
-  #challenges::after {
-    width: 550px;
-    height: 538px;
-    left: -20%;
-  }
-  #how-we-work::after {
-    width: 503px;
-    height: 495px;
-    right: -20%;
-  }
-  .contact::after {
-    width: 550px;
-    height: 538px;
-    left: -20%;
-  }
-}
 
 /* ===================================================================
-   What We Do — Expertise Cards
+   Games — page styles (builds on the shared ThriveKite styles above)
    =================================================================== */
-.expertise__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-lg);
+:root {
+  --game-cream: #FBF6EC;
+  --hairline: rgba(240, 246, 252, 0.08);
 }
 
-.expertise__card {
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg);
-  border-top: 3px solid var(--accent);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.expertise__card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-}
-
-.expertise__icon {
-  width: 48px;
-  height: 48px;
-  color: var(--accent);
-  margin-bottom: var(--space-sm);
-}
-
-.expertise__icon svg {
-  width: 100%;
-  height: 100%;
-}
-
-.expertise__label {
-  display: inline-block;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: var(--space-xs);
-}
-
-.expertise__card h3 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  margin-bottom: var(--space-sm);
-}
-
-.expertise__card p {
-  color: var(--text-secondary);
-  margin-bottom: var(--space-sm);
-  line-height: 1.7;
-}
-
-.expertise__looks-like {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  padding-top: var(--space-sm);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.expertise__looks-like-label {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  display: block;
-  margin-bottom: 0.25rem;
-}
-
-@media (min-width: 768px) {
-  .expertise__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* ===================================================================
-   Services — Need-Based Pillars
-   =================================================================== */
-.services__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-lg);
-}
-
-.services__pillar {
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.services__pillar:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-}
-
-.services__pillar-number {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 3.5rem;
-  line-height: 1;
-  margin-bottom: var(--space-sm);
-  background: var(--pillar-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.services__pillar-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: var(--space-sm);
-}
-
-.services__for-when {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  margin-bottom: var(--space-sm);
-  padding: var(--space-sm);
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: var(--radius-md);
-  border-left: 3px solid;
-  border-image: var(--pillar-gradient) 1;
-}
-
-.services__challenge {
-  color: var(--text-secondary);
-  margin-bottom: var(--space-sm);
-  line-height: 1.7;
-}
-
-.services__what-we-do {
-  color: var(--text-secondary);
-  margin-bottom: var(--space-md);
-  line-height: 1.7;
-}
-
-.services__deliverables {
-  padding-top: var(--space-sm);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.services__deliverables-label {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
-  display: block;
-  margin-bottom: var(--space-xs);
-}
-
-.services__deliverables ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.services__deliverables li {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.04);
-  padding: 0.3rem 0.75rem;
-  border-radius: var(--radius-sm);
-}
-
-@media (min-width: 1024px) {
-  .services__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  .services__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .services__pillar:last-child {
-    grid-column: 1 / -1;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-}
-
-/* ===================================================================
-   How We Work — Approach
-   =================================================================== */
-#how-we-work {
+/* --- Page hero --- */
+.ghero {
   position: relative;
-  overflow: hidden;
+  padding: calc(var(--nav-height) + 5rem) 0 4.5rem;
 }
 
-#how-we-work::after {
+.ghero::after {
   content: '';
   position: absolute;
-  width: 1006px;
-  height: 990px;
-  right: -8%;
-  top: 50%;
+  width: 560px;
+  height: 490px;
+  right: max(-8%, calc((100vw - 1200px) / 2 - 140px));
+  top: 47%;
   transform: translateY(-50%);
-  background: url('fan-bg.svg') no-repeat center / contain;
+  background: url('/games/img/sprout-bg.svg') no-repeat center / contain;
   pointer-events: none;
   z-index: 0;
 }
 
-#how-we-work .container {
-  position: relative;
-  z-index: 1;
-}
+.ghero__inner { position: relative; z-index: 1; }
 
-.process__content {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.process__lead {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(1.25rem, 3vw, 1.5rem);
-  color: var(--text-primary);
-  margin-bottom: var(--space-md);
-}
-
-.process__body {
-  color: var(--text-secondary);
-  margin-bottom: var(--space-sm);
-  line-height: 1.8;
-  font-size: 1.05rem;
-}
-
-.process__flow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  margin: var(--space-xl) 0;
-  padding: var(--space-lg) 0;
-}
-
-.process__step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-xs);
-}
-
-.process__step-marker {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  filter: drop-shadow(0 0 10px rgba(78, 205, 196, 0.25));
-}
-
-.process__step-marker svg {
-  width: 100%;
-  height: 100%;
-}
-
-.process__step-label {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--text-primary);
-}
-
-.process__step-connector {
-  width: 80px;
-  height: 2px;
-  background: var(--text-muted);
-  margin: 0 var(--space-sm);
-  margin-bottom: var(--space-md);
-}
-
-.process__kicker {
+.ghero__eyebrow {
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: 1rem;
-  color: var(--text-muted);
-  font-style: italic;
-  text-align: left;
-  margin-top: var(--space-md);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--coral-burst);
+  margin-bottom: var(--space-md);
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards 0.1s;
 }
 
-@media (max-width: 480px) {
-  .process__step-connector {
-    width: 40px;
-  }
-  .process__step-marker {
-    width: 36px;
-    height: 36px;
-  }
+.ghero__title {
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-md);
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards 0.25s;
 }
 
-/* ===================================================================
-   Work Examples
-   =================================================================== */
-.work__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-lg);
+.ghero__title .grad-warm { padding-right: 0.04em; }
+@media (min-width: 600px) { .ghero__line { display: block; } }
+
+main { overflow-x: clip; }
+p { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+
+.ghero__sub {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 34rem;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards 0.4s;
 }
 
-.work__card {
-  background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+.ghero .hero__orb--1 { top: -20%; right: -8%; }
+.ghero .hero__orb--2 { bottom: -40%; left: -10%; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.work__card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-}
+/* --- Shelf: one card per game; more cards stack below --- */
+.shelf { padding: 0 0 var(--space-3xl); }
+.shelf .container { display: grid; gap: var(--space-xl); }
 
-.work__card-image {
-  aspect-ratio: 16 / 9;
-  background: var(--card-gradient);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* --- Feature game card --- */
+.game {
   position: relative;
+  background: var(--bg-secondary);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
-.work__card-placeholder {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.6);
-  letter-spacing: 0.05em;
+.game:hover {
+  border-color: rgba(240, 246, 252, 0.14);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
 }
 
-.work__card-content {
-  padding: var(--space-md);
+.game__hero { position: relative; }
+
+.game__art {
+  position: relative;
+  display: block;
+  height: clamp(280px, 44vw, 540px);
+  overflow: hidden;
+  background: #2f5f8f;
 }
 
-.work__card-tag {
-  display: inline-block;
+.game__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  transform: scale(1.01);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.game:hover .game__art img { transform: scale(1.045); }
+
+.game__art::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -2px;
+  background:
+    linear-gradient(to top, var(--bg-secondary) 0%, rgba(22, 27, 34, 0.82) 16%, rgba(22, 27, 34, 0.25) 42%, transparent 62%),
+    linear-gradient(to right, rgba(13, 17, 23, 0.35), transparent 45%);
+  pointer-events: none;
+}
+
+.game__badge {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(13, 17, 23, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(240, 246, 252, 0.1);
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--tag-color);
-  background: color-mix(in srgb, var(--tag-color) 12%, transparent);
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--radius-sm);
-  margin-bottom: var(--space-xs);
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
 }
 
-.work__card-content h3 {
-  font-size: 1.2rem;
+.game__badge i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lagoon);
+  box-shadow: 0 0 0 0 rgba(93, 211, 158, 0.6);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(93, 211, 158, 0.55); }
+  70%  { box-shadow: 0 0 0 9px rgba(93, 211, 158, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(93, 211, 158, 0); }
+}
+
+.game__mark {
+  position: absolute;
+  left: clamp(1.5rem, 4vw, 3rem);
+  bottom: clamp(1.25rem, 3vw, 2.25rem);
+  z-index: 2;
+  color: var(--game-cream);
+  pointer-events: none;
+}
+
+.game__kicker {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(251, 246, 236, 0.78);
   margin-bottom: 0.35rem;
 }
 
-.work__card-content p {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
+.game__title {
+  font-family: 'Chubbo', 'Rockwell', 'Roboto Slab', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6.2vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 24px rgba(13, 17, 23, 0.45);
 }
 
-@media (min-width: 768px) {
-  .work__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* ===================================================================
-   Why ThriveKite
-   =================================================================== */
-.why__grid {
+.game__body {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
+  padding: var(--space-lg) clamp(1.5rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem);
+}
+
+.game__lede {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 40rem;
+  margin-bottom: 0;
+}
+
+.game__cta {
+  display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
 }
 
-.why__lead {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
-  color: var(--text-primary);
-  margin-bottom: var(--space-xl);
-  line-height: 1.5;
-}
+.game__cta .btn svg { margin-left: 0.6rem; transition: transform var(--transition-base); }
+.game__cta .btn:hover svg { transform: translateX(3px); }
 
-.why__points {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.why__point {
-  padding-left: var(--space-md);
-  border-left: 3px solid var(--point-color);
-}
-
-.why__point h4 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
-}
-
-.why__point p {
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
-.why__visual {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 300px;
-  gap: var(--space-sm);
-}
-
-.why__headshot {
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.why__headshot-caption {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-}
-
-.why__headshot-glow {
-  display: none;
-}
-
-/* Fallback orbs when no headshot present */
-.why__visual-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(40px);
-}
-
-.why__visual-orb--1 {
-  width: 200px;
-  height: 200px;
-  background: var(--pink);
-  opacity: 0.15;
-  top: 10%;
-  left: 20%;
-}
-
-.why__visual-orb--2 {
-  width: 160px;
-  height: 160px;
-  background: var(--teal);
-  opacity: 0.15;
-  top: 40%;
-  right: 10%;
-}
-
-.why__visual-orb--3 {
-  width: 120px;
-  height: 120px;
-  background: var(--orange);
-  opacity: 0.12;
-  bottom: 10%;
-  left: 35%;
-}
-
-@media (min-width: 768px) {
-  .why__grid {
-    grid-template-columns: 3fr 2fr;
-  }
-  .why__visual {
-    display: flex;
-  }
-}
-
-/* ===================================================================
-   Sound Familiar — Challenges
-   =================================================================== */
-#challenges {
-  position: relative;
-  overflow: hidden;
-}
-
-#challenges::after {
-  content: '';
-  position: absolute;
-  width: 1100px;
-  height: 1075px;
-  left: -10%;
-  top: 50%;
-  transform: translateY(-50%);
-  background: url('pinwheel-bg.svg') no-repeat center / contain;
-  pointer-events: none;
-  z-index: 0;
-}
-
-#challenges .container {
-  position: relative;
-  z-index: 1;
-}
-
-.challenges__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-sm);
-}
-
-.challenges__item {
-  background: var(--bg-card);
-  border-radius: var(--radius-md);
-  padding: var(--space-md);
-  border-left: 3px solid var(--item-color);
-  transition: transform var(--transition-base), border-color var(--transition-base);
-}
-
-.challenges__item:hover {
-  transform: translateX(4px);
-}
-
-.challenges__item p {
-  font-size: 1.05rem;
-  color: var(--text-secondary);
-  font-style: italic;
-  line-height: 1.6;
-}
-
-@media (min-width: 768px) {
-  .challenges__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .challenges__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* ===================================================================
-   Detailed Services
-   =================================================================== */
-.detailed-services__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-md);
-}
-
-.detailed-services__category {
-  background: var(--bg-card);
-  border-radius: var(--radius-md);
-  padding: var(--space-md);
-}
-
-.detailed-services__category h4 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: var(--space-sm);
-  padding-bottom: var(--space-xs);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.detailed-services__category ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.detailed-services__category li {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  padding-left: var(--space-sm);
-  position: relative;
-}
-
-.detailed-services__category li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--gradient-full-spectrum);
-}
-
-@media (min-width: 768px) {
-  .detailed-services__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .detailed-services__grid {
-    grid-template-columns: repeat(5, 1fr);
-  }
-}
-
-/* ===================================================================
-   Contact CTA
-   =================================================================== */
-.contact {
-  position: relative;
-  overflow: hidden;
-}
-
-.contact::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 30% 50%, rgba(232, 75, 138, 0.07) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 50%, rgba(78, 205, 196, 0.06) 0%, transparent 50%);
-  pointer-events: none;
-}
-
-.contact::after {
-  content: '';
-  position: absolute;
-  width: 1100px;
-  height: 1075px;
-  left: -10%;
-  top: 50%;
-  transform: translateY(-50%);
-  background: url('pinwheel-cool-bg.svg') no-repeat center / contain;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.contact__inner {
-  text-align: center;
-  position: relative;
-  z-index: 1;
-  padding: var(--space-2xl) 0;
-}
-
-.contact__inner .btn {
-  margin-bottom: var(--space-md);
-}
-
-.contact__note {
+.game__note {
   font-size: 0.9rem;
   color: var(--text-muted);
 }
 
-.contact__note a {
-  color: var(--teal);
-  font-weight: 600;
+/* --- Larger screens --- */
+@media (min-width: 900px) {
+  .game__body {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: var(--space-lg);
+  }
+}
+
+@media (max-width: 767px) {
+  .ghero { padding-top: calc(var(--nav-height) + 3rem); padding-bottom: 3rem; }
+  .ghero::after { width: 360px; height: 315px; right: -28%; top: 62%; opacity: 0.8; }
+  .shelf { padding-bottom: var(--space-2xl); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghero__eyebrow, .ghero__title, .ghero__sub { opacity: 1; animation: none; }
+  .game__badge i { animation: none; }
+  .game__art img, .game:hover .game__art img { transition: none; transform: none; }
 }
 
 /* ===================================================================
@@ -1284,26 +755,11 @@ img {
   }
 }
 
-/* ===================================================================
-   Responsive — Larger screens
-   =================================================================== */
-@media (min-width: 1024px) {
-  .section {
-    padding: var(--space-3xl) 0;
-  }
-}
 
-</style>
-  <style>
-  .games { padding-top: 160px; min-height: 70vh; }
-  .games__list { list-style: none; padding: 0; margin: 48px 0 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
-  .game { background: var(--bg-secondary); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
-  .game h2 { margin: 0; }
-  .game .blank { border: 1px dashed currentColor; opacity: .6; padding: 8px 12px; border-radius: 8px; font-size: .9rem; }
-  .game .btn { align-self: flex-start; }
   </style>
 </head>
 <body>
+
   <nav class="nav" id="nav">
     <div class="container nav__inner">
       <a href="/" class="nav__logo" aria-label="ThriveKite home">
@@ -1335,19 +791,46 @@ img {
       </ul>
     </div>
   </nav>
-  <main class="section games" id="main">
-    <div class="container">
-      <h1 class="section__title">Games</h1>
-      <p class="section__subtitle blank-line"><span class="blank">[BLANK · one line on what this page is, in Linsey's words]</span></p>
-      <ul class="games__list">
-        <li class="game">
-          <h2>Kindred Earth</h2>
-          <p class="blank">[BLANK · what the game is, in Linsey's words]</p>
-          <a class="btn btn--primary" href="/games/kindred-earth/">Play</a>
-        </li>
-      </ul>
+
+  <main id="main">
+  <!-- Hero -->
+  <header class="ghero">
+    <div class="container ghero__inner">
+            <h1 class="ghero__title">Games</h1>
+      <p class="ghero__sub">Small browser games about climate, nature and how places change.</p>
     </div>
+    <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+    <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+  </header>
+
+  <!-- Play now -->
+  <section class="shelf" aria-label="Games to play">
+    <div class="container">
+      <article class="game reveal" aria-labelledby="ke-title">
+        <div class="game__hero">
+          <a class="game__art" href="/games/kindred-earth/" tabindex="-1" aria-hidden="true">
+            <img src="/games/img/kindred-earth-board-1400.jpg" srcset="/games/img/kindred-earth-board-1400.jpg 1400w, /games/img/kindred-earth-board-2560.jpg 2560w" sizes="(min-width: 1248px) 1152px, 100vw" width="2560" height="1600" alt="" fetchpriority="high">
+          </a>
+          <span class="game__badge"><i aria-hidden="true"></i>Early build, updated often</span>
+          <div class="game__mark">
+            <p class="game__kicker">A re-civilization game</p>
+            <h3 class="game__title" id="ke-title">Kindred Earth</h3>
+          </div>
+        </div>
+
+        <div class="game__body">
+          <p class="game__lede">A turn-based strategy game that starts with the world as it is today. Help towns thrive while the One Percent push back and the Heat keeps rising.</p>
+          <div class="game__cta">
+            <a href="/games/kindred-earth/" class="btn btn--primary btn--lg">Play Kindred Earth<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span class="game__note">Free, with no sign-up. Best on a laptop or desktop; not ready for phones yet.</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   </main>
+
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
@@ -1373,6 +856,7 @@ img {
       </div>
     </div>
   </footer>
+
   <script>
 /* ===================================================================
    ThriveKite — Interactions
@@ -1486,7 +970,6 @@ img {
     handleScroll();
   }
 })();
-
 </script>
 </body>
 </html>
