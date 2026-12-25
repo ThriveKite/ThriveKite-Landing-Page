@@ -52,6 +52,21 @@
     {
       "source": "/api/unlock",
       "destination": "https://behavior-design-library.vercel.app/api/unlock"
+    },
+    {
+      "source": "/games/kindred-earth",
+      "destination": "https://kindred-earth.vercel.app/"
+    },
+    {
+      "source": "/games/kindred-earth/:path*",
+      "destination": "https://kindred-earth.vercel.app/:path*"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/games/kindred-earth",
+      "destination": "/games/kindred-earth/",
+      "permanent": false
     }
   ]
 }
