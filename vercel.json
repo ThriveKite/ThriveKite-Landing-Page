@@ -55,11 +55,11 @@
     },
     {
       "source": "/games/kindred-earth",
-      "destination": "https://kindered-earth.vercel.app/"
+      "destination": "https://kindred-earth.vercel.app/"
     },
     {
       "source": "/games/kindred-earth/:path*",
-      "destination": "https://kindered-earth.vercel.app/:path*"
+      "destination": "https://kindred-earth.vercel.app/:path*"
     }
   ],
   "redirects": [
